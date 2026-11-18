@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'PUT Atualizar Produto'
+method: PUT
+url: '{{base_url}}/produtos/:id'
+order: 3000
+pathVariables:
+  - key: id
+    value: '1'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nome": "Produto Atualizado",
+      "quantidade": 20,
+      "preco": 49.90
+    }

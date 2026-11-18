@@ -1,0 +1,6 @@
+$kind: collection
+name: Estoque API
+description: 'API simples de controle de estoque. Projeto: estoque-api.'
+variables:
+  - key: base_url
+    value: 'http://localhost:3000'
