@@ -1,9 +1,14 @@
-const logger = function (req,res,next) {
-    console.log(`um,a requisição foi feita: body: ${req.body.nome}, params: ${req.params.id}`);
-    next()
+export default function (req,res,next) {
+   const inicio = Date.now();
+
+
+   res.on('finish', () => {
+    const duracao = Date.now() - inicio;
+    const mensagem = `[log] ${req.method} ${req.url} - status: ${res.statusCode} (${duracao}ms)`;
+    console.log(mensagem);
+   })
+
+next()
 }
 
-
-
-module.exports = logger
     
