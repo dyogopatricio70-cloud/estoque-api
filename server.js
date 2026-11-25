@@ -1,40 +1,58 @@
-require('dotenv').config();
-const loggerMiddleware = require('./src/middleware/logger')
-const valorProdutoMiddleware = require('./src/middleware/valorProduto')
-const valorDobradoMiddleware = require('./src/middleware/valorDobrado')
-const express = require ('express');
+import dotenv from 'dotenv';
+dotenv.config ();
+
+import {loggerMiddleware} from './src/middleware/index.js'
+import express, { json, urlencoded } from 'express';
+
 const app = express();
 const port = 3000;
 
 //middleware to formatar o body para json
-app.use(express.json());
+app.use(json());
 //para formatar os dados do formulário (x-www-form-uelencoded)
-app.use(express.urlencoded({extended: true }));
+app.use(urlencoded({extended: true }));
 
 app.use(loggerMiddleware)
-app.use(valorProdutoMiddleware)
-app.use(valorDobradoMiddleware)
 
 app.get('/', function(req,res){
-    res.send('Bem vindo!')
+    res.status(200).json({
+        "status": "ok",
+        "codigo": 200,
+        "mensagem": `Bem vindo`
+    })
 });
 
-app.post('/produtos' , (req,res) => {
+app.post('/produtos',(req,res) => {
     let produto = req.body
 
-    res.send(`o produto foi criado! Nome: ${produto.nome}, valor: ${produto.preco}`)
-    res.send('o produto foi criado!')
+    //res.send(`o produto foi criado! Nome: ${produto.nome}, valor: ${produto.preco}`)
+    //res.send('o produto foi criado!')
+    res.status(201).json({
+        "status": "criado",
+        "codigo": 201,
+        "mensagem": `o produto foi criado! Nome: ${produto.nome}, valor: ${produto.preco}`
+    })
 })
 
 app.put('/produtos/:id', (req,res) => {
     let id = req.params.id
-    res.send(`o produto ${id} foi alterado!`)
+    let produto = req.body
+
+    res.status(200).json({
+        "status": "alterado",
+        "codigo": 200,
+        "mensagem":`o produto ${id} foi alterado!`
+    })
 
 })
 
 app.delete('/produtos/:id', (req,res) => {
     let id = req.params.id
-    res.send(`o produto ${id} foi deletado`)
+    res.status(200).json({
+        "status": "deletado",
+        "codigo": 200,
+        "mensagem":`o produto ${id} foi removido`
+    })
 })
 
 app.listen(port, function (){
