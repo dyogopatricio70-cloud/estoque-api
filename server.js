@@ -1,5 +1,6 @@
-import dotenv from 'dotenv';
-dotenv.config ();
+
+
+import db from './src/database/database.js'
 
 import {loggerMiddleware} from './src/middleware/index.js'
 import express, { json, urlencoded } from 'express';
@@ -54,6 +55,35 @@ app.delete('/produtos/:id', (req,res) => {
         "mensagem":`o produto ${id} foi removido`
     })
 })
+
+app.get('/usuarios', (req,res) => {
+
+   db('usuarios').select('*')
+        .then((listausuarios)=>{
+
+            res.status(200).json({
+            "status": "ok",
+            "codigo": 200,
+            "mensagem": `listade usuarios`
+        })
+        .catch(()=>{
+            console.log('erro ao consultar')
+            res.status(200).json({
+            "status": "ok",
+            "codigo": 200,
+            "mensagem": `listade usuarios`
+
+        
+        })
+    })
+})
+
+     
+
+   
+})
+
+
 
 app.listen(port, function (){
     console.log('servidor rodando na porta' + port)
